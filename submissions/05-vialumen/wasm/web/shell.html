@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ViaLumen LVGL (wasm)</title>
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; background: #0D1117; }
+    body { display: flex; align-items: center; justify-content: center; }
+    canvas.emscripten { border: 0; background: #0D1117; display: block; }
+  </style>
+</head>
+<body>
+  <canvas class="emscripten" id="canvas" oncontextmenu="event.preventDefault()" tabindex="-1"></canvas>
+  <script type="text/javascript">
+    var Module = {
+      canvas: (function () { return document.getElementById('canvas'); })(),
+    };
+  </script>
+  {{{ SCRIPT }}}
+</body>
+</html>
